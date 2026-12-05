@@ -4,6 +4,17 @@ This file provides guidance to Claude Code when working with this repository.
 
 **Note:** this file didn't exist before 2026-07-30 — it was created to document one specific cross-site standard (below) while doing SEO work here. It is not a full editorial-standards doc like the other `exploring_*` sites have; persona, tone, and quality-checklist rules for this site haven't been formally written down yet. Don't assume the absence of a rule here means "no rule" — check with Brad before inventing one.
 
+## Shared standards (read first)
+
+@../exploring_standards/core.md
+@../exploring_standards/sites/gitops.md
+
+These imports load the estate standards from the private `exploring_standards`
+repo, cloned beside this one. If they didn't load (not cloned on this machine),
+run `gh repo clone bradpenney/exploring_standards ../exploring_standards` before
+writing anything. The standards win over older wording in this file; `core.md`
+says which detail file to read for each kind of work (figures: `figures.md`).
+
 ## Site Structure
 
 - `docs/day_one/` — GitOps paradigm for developers/new team members. Published.
