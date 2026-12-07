@@ -201,26 +201,10 @@ Flux can also watch a Git repository directly via a `GitRepository` source. You 
 
 Here's how these resources connect for a typical application deployment:
 
-```mermaid
-flowchart LR
-    Registry["Enterprise Registry<br/>(Harbor / ECR / Artifactory)"]
-    OCIRepo["OCIRepository<br/>(source)"]
-    Kustomization["Kustomization<br/>(reconciler)"]
-    HelmRelease["HelmRelease<br/>(reconciler)"]
-    Cluster["Kubernetes Cluster"]
-
-    Registry -->|"Flux polls for<br/>new semver tags"| OCIRepo
-    OCIRepo -->|"artifact available"| Kustomization
-    OCIRepo -->|"artifact available"| HelmRelease
-    Kustomization -->|"applies manifests"| Cluster
-    HelmRelease -->|"manages Helm release"| Cluster
-
-    style Registry fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style OCIRepo fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Kustomization fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style HelmRelease fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Cluster fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![Three Flux resources. The OCIRepository, the source, polls the enterprise registry for new semver tags. When an artifact is available, a Kustomization applies its manifests to the cluster; a HelmRelease does the same when the app ships as a chart.](../images/flux_resources/full_picture.svg){ width="900" }
+<figcaption>One source feeds every reconciler that references it.</figcaption>
+</figure>
 
 ---
 

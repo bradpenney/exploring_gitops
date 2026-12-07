@@ -99,35 +99,17 @@ The cluster doesn't just get deployed to. You declare the desired state in Git; 
 
 Here's what that looks like in practice. First, your change becomes a versioned artifact:
 
-```mermaid
-flowchart LR
-    Merge["Merge PR<br/>to main"]
-    Release["GitHub Release<br/>(tag v1.2.3)"]
-    Registry["Artifact Registry<br/>(immutable versions)"]
-
-    Merge --> Release
-    Release -->|"triggers CI:<br/>builds and pushes artifact"| Registry
-
-    style Merge fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Release fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Registry fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![A merged pull request to main becomes a GitHub Release tagged v1.2.3, which triggers CI to build the artifact and push it to a registry of immutable versions, beside v1.2.1 and v1.2.2. Every release is a new, permanent version; nothing is ever overwritten.](../images/what_is_gitops/release_pipeline.svg){ width="900" }
+<figcaption>A release, not a merge, produces the version the cluster will run.</figcaption>
+</figure>
 
 Then, inside the cluster, Flux reconciles toward that artifact — continuously:
 
-```mermaid
-flowchart LR
-    Registry["Artifact Registry<br/>(immutable versions)"]
-    Flux["Flux Controller<br/>(inside the cluster)"]
-    Cluster["Kubernetes<br/>Cluster"]
-
-    Registry -->|"Flux polls,<br/>detects new version"| Flux
-    Flux -->|"reconciles<br/>continuously"| Cluster
-
-    style Registry fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Flux fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Cluster fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![Inside the Kubernetes cluster, Flux polls the registry and detects the new version, v1.2.3: the cluster pulls, nothing pushes in. Then, every interval, it runs the reconcile loop: compare the desired state the artifact declares with the actual state running, find any drift, and correct it by applying the difference.](../images/what_is_gitops/reconcile_loop.svg){ width="900" }
+<figcaption>Flux reaches out from inside the cluster and keeps correcting drift.</figcaption>
+</figure>
 
 Notice what's missing: there's no step where you run [`kubectl apply`](https://k8s.bradpenney.io/day_one/kubectl/first_deploy/). The cluster pulls its own desired state — as a versioned artifact — and applies it continuously.
 
@@ -174,29 +156,10 @@ GitOps isn't just a tool preference — it's a set of principles. The [OpenGitOp
 
 [FluxCD](https://fluxcd.io/flux/) is the agent that implements these principles for Kubernetes. It runs inside your cluster as a set of controllers, watches your sources — OCI artifact registries, Git repositories, Helm registries — and continuously reconciles the cluster toward your declared desired state.
 
-```mermaid
-flowchart TD
-    FluxControllers["Flux Controllers<br/>(running in your cluster)"]
-
-    Source["Source Controller<br/>Watches OCI registries, Git repos, Helm registries"]
-    Kustomize["Kustomize Controller<br/>Applies Kubernetes manifests"]
-    Helm["Helm Controller<br/>Manages Helm releases"]
-    Image["Image Automation Controller<br/>Updates image tags in Git"]
-    Notify["Notification Controller<br/>Slack, GitHub status, webhooks"]
-
-    FluxControllers --> Source
-    FluxControllers --> Kustomize
-    FluxControllers --> Helm
-    FluxControllers --> Image
-    FluxControllers --> Notify
-
-    style FluxControllers fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Source fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Kustomize fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Helm fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Image fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Notify fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![Flux runs in your cluster as five controllers. The Source Controller watches OCI registries, Git repositories and Helm registries. The Kustomize Controller applies Kubernetes manifests. The Helm Controller manages Helm releases. The Image Automation Controller updates image tags in Git. The Notification Controller reports to Slack, GitHub status and webhooks.](../images/what_is_gitops/flux_controllers.svg){ width="900" }
+<figcaption>Five controllers, one job each.</figcaption>
+</figure>
 
 Flux is composed of several controllers, each responsible for a specific part of the GitOps pipeline:
 

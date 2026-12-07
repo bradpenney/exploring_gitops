@@ -40,19 +40,12 @@ Flux surfaces its status on its source resource (the `OCIRepository`) and its re
 
 ## The Resources to Check
 
-```mermaid
-flowchart TD
-    OCIRepo["OCIRepository<br/>Is Flux fetching the artifact?"]
-    Kustomization["Kustomization<br/>Are your manifests being applied?"]
-    HelmRelease["HelmRelease<br/>Are your Helm releases reconciling?"]
+Flux status lives on three resources, and they depend on each other in one direction:
 
-    OCIRepo -->|"artifact fetched"| Kustomization
-    OCIRepo -->|"artifact fetched"| HelmRelease
-
-    style OCIRepo fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Kustomization fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style HelmRelease fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The order for reading Flux status. First the OCIRepository: is Flux fetching the artifact? Check with kubectl get ocirepository -n flux-system. Once the artifact is fetched, the Kustomization: are your manifests being applied? Check with kubectl get kustomization -n flux-system. For chart-based apps, the HelmRelease: are your Helm releases reconciling? Check with kubectl get helmrelease in your app's namespace. READY: False upstream explains everything below it.](../images/reading_flux_status/check_order.svg){ width="900" }
+<figcaption>Check the source before the reconcilers that depend on it.</figcaption>
+</figure>
 
 - **[`OCIRepository`](https://fluxcd.io/flux/components/source/ocirepositories/)** — the source Flux uses for everything on this site. Tells you whether Flux can reach your artifact registry and is fetching the correct versioned artifact. **Check this first.**
 - **[`Kustomization`](https://fluxcd.io/flux/components/kustomize/)** — tells you whether your plain YAML or Kustomize manifests have been applied to the cluster.

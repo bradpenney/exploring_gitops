@@ -88,34 +88,10 @@ Here's why:
 
 In a properly architected GitOps environment, the flow has two halves. First, two repositories — your application code and your GitOps config — each release an artifact to the registry:
 
-```mermaid
-flowchart TD
-    AppRepo["Application Repo<br/>(your code)"]
-    AppCI["CI: build image"]
-    Image["Container Image<br/>registry/my-app:v4.7.0"]
-
-    ConfigRepo["GitOps Config Repo<br/>(manifests; may bundle<br/>several microservices)"]
-    ConfigCI["CI: package manifests"]
-    Artifact["OCI Manifest Artifact<br/>registry/my-app-config:v1.2.3<br/>(declares image v4.7.0)"]
-
-    Registry["Enterprise Registry<br/>(Harbor / ECR / Artifactory)"]
-
-    AppRepo -->|"release"| AppCI
-    AppCI --> Image
-    Image --> Registry
-
-    ConfigRepo -->|"release"| ConfigCI
-    ConfigCI --> Artifact
-    Artifact --> Registry
-
-    style AppRepo fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style AppCI fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Image fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style ConfigRepo fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style ConfigCI fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Artifact fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Registry fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![Two repositories feed one enterprise registry, Harbor, ECR or Artifactory. The application repo, your code, releases through CI that builds the container image registry/my-app:v4.7.0. The GitOps config repo, manifests that may bundle several services, releases through CI that packages the OCI manifest artifact registry/my-app-config:v1.2.3, which declares image v4.7.0. One tag pins both.](../images/your_flux_workflow/two_repos.svg){ width="900" }
+<figcaption>The image and the config artifact are versioned separately.</figcaption>
+</figure>
 
 Two repos, two pipelines, two artifacts — both landing in the same registry:
 
@@ -127,22 +103,10 @@ Two repos, two pipelines, two artifacts — both landing in the same registry:
 
 Once both are in the registry, the second half takes over — Flux reconciles the cluster from the OCI manifest artifact:
 
-```mermaid
-flowchart TD
-    Registry["Enterprise Registry<br/>(Harbor / ECR / Artifactory)"]
-    OCIRepo["OCIRepository<br/>(Flux source)"]
-    Kustomization["Kustomization<br/>(Flux reconciler)"]
-    Cluster["Kubernetes Cluster"]
-
-    Registry -->|"Flux polls on interval<br/>detects new semver tag"| OCIRepo
-    OCIRepo --> Kustomization
-    Kustomization -->|"applies manifests<br/>from OCI artifact"| Cluster
-
-    style Registry fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style OCIRepo fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Kustomization fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Cluster fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The second half of the pipeline. Inside the Kubernetes cluster, the OCIRepository, a Flux source, polls the enterprise registry on an interval and fetches the config artifact: the pinned tag in production, the newest semver match in lower environments. The Kustomization, a Flux reconciler, applies the manifests to the workloads. Every arrow starts inside the cluster: nothing outside holds credentials to it.](../images/your_flux_workflow/cluster_pulls.svg){ width="900" }
+<figcaption>The cluster initiates every connection.</figcaption>
+</figure>
 
 Flux watches the manifest artifact via an [`OCIRepository`](https://fluxcd.io/flux/components/source/ocirepositories/) resource, which references a tag or a semver policy. When a matching version is available, Flux fetches the artifact and applies the manifests to the cluster. **Flux never connects to GitHub at runtime.**
 
@@ -155,26 +119,10 @@ Flux watches the manifest artifact via an [`OCIRepository`](https://fluxcd.io/fl
 
 In an enterprise GitOps environment, your workflow is deliberately minimal:
 
-```mermaid
-flowchart TD
-    Write["Write code"]
-    PRa["PR in your app repo"]
-    Mergea["Merge → CI builds<br/>image v4.7.1"]
-    Edit["Bump the image tag in the<br/>config repo: v4.7.0 → v4.7.1"]
-    PRc["PR in the config repo"]
-    Mergec["Merge → CI pushes OCI artifact<br/>v1.2.4 to the prod folder"]
-    Deploy["SRE deploys v1.2.4<br/>to production"]
-
-    Write --> PRa --> Mergea --> Edit --> PRc --> Mergec --> Deploy
-
-    style Write fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style PRa fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Mergea fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Edit fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style PRc fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Mergec fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Deploy fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![A developer's workflow in three lanes. App repo: write code, open a PR, merge, and CI builds image v4.7.1. Config repo: bump the image tag from v4.7.0 to v4.7.1, open a PR, merge, and CI pushes OCI artifact v1.2.4 to the prod folder. Those two lanes are your part. Production: an SRE deploys v1.2.4. Both of your steps are reviewed merges; nothing you run touches a cluster.](../images/your_flux_workflow/developer_role.svg){ width="900" }
+<figcaption>Publishing is your job; deploying to production is the SRE’s.</figcaption>
+</figure>
 
 Two repos, two PRs — but it's all the same kind of work: edit, open a PR, get it reviewed, merge. You bump the image tag in the config repo by hand, and its release flow pushes the new OCI artifact into the **production folder** of the registry.
 

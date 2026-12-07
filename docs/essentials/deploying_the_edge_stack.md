@@ -44,23 +44,10 @@ Because the way you ship this directory decides what kind of platform you run. A
 
 ---
 
-```mermaid
-flowchart TD
-    R["Config repo<br/>platform/traefik, cert-manager, external-dns<br/>(pull requests, reviews, history)"]
-    CI["CI pipeline<br/>flux push artifact"]
-    REG["OCI registry<br/>platform-config:v1.4.2 — immutable, versioned"]
-    OCIR["OCIRepository<br/>pinned to v1.4.2"]
-    K["Flux Kustomization<br/>prune: true, health checks"]
-    C["Cluster: the edge stack, running<br/>exactly what the artifact declares"]
-    R --> CI --> REG
-    REG --> OCIR --> K --> C
-    style R fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style CI fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style REG fill:#326CE5,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style OCIR fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style K fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The edge stack's path. Where people work: the config repo holds platform/traefik, cert-manager and external-dns, with pull requests, reviews and history; a CI pipeline runs flux push artifact into an OCI registry, where platform-config:v1.4.2 is immutable and versioned. Where the cluster pulls: an OCIRepository pinned to v1.4.2 feeds a Flux Kustomization with prune: true and health checks, which produces the running edge stack, exactly what the artifact declares. No one runs kubectl apply: the only way in is a reviewed change and a new version.](../images/deploying_the_edge_stack/pipeline.svg){ width="900" }
+<figcaption>Review happens in Git; the cluster only ever sees a pinned, immutable artifact.</figcaption>
+</figure>
 
 ---
 
