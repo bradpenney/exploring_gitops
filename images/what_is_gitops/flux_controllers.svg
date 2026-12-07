@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Flux runs in your cluster as five controllers. The Source Controller watches OCI registries, Git repositories and Helm registries. The Kustomize Controller applies Kubernetes manifests. The Helm Controller manages Helm releases. The Image Automation Controller updates image tags in Git. The Notification Controller reports to Slack, GitHub status and webhooks.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="410" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">Flux is a set of controllers, each with one job</text>
+<circle cx="450" cy="250" r="90" fill="url(#glow)"/>
+<ellipse cx="450" cy="306.0" rx="45.0" ry="11.0" fill="#000" fill-opacity="0.35"/>
+<circle cx="450" cy="250" r="50" fill="#276642" stroke="#48bb78" stroke-width="2.5"/>
+<circle cx="450" cy="250" r="50" fill="url(#gloss)" fill-opacity="0.8"/>
+<text x="450.0" y="248.0" font-size="15" fill="#1a202c" text-anchor="middle" font-weight="bold">Flux</text>
+<text x="450.0" y="265.0" font-size="9" fill="#1a202c" text-anchor="middle" font-weight="normal">in your cluster</text>
+<line x1="450" y1="250" x2="450" y2="144" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="450" y1="250" x2="285" y2="200" stroke="#4299e1" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="450" y1="250" x2="615" y2="200" stroke="#718096" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="450" y1="250" x2="230" y2="326" stroke="#9f7aea" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="450" y1="250" x2="670" y2="326" stroke="#38b2ac" stroke-width="2" stroke-dasharray="5 4"/>
+<ellipse cx="450" cy="306.0" rx="45.0" ry="11.0" fill="#000" fill-opacity="0.35"/>
+<circle cx="450" cy="250" r="50" fill="#276642" stroke="#48bb78" stroke-width="2.5"/>
+<circle cx="450" cy="250" r="50" fill="url(#gloss)" fill-opacity="0.8"/>
+<text x="450.0" y="248.0" font-size="15" fill="#1a202c" text-anchor="middle" font-weight="bold">Flux</text>
+<text x="450.0" y="265.0" font-size="9" fill="#1a202c" text-anchor="middle" font-weight="normal">in your cluster</text>
+<rect x="335" y="76" width="230" height="68" rx="10" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2"/>
+<text x="450.0" y="98.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold">Source Controller</text>
+<text x="450.0" y="116.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">watches OCI registries, Git repos,</text>
+<text x="450.0" y="130.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">Helm registries</text>
+<rect x="55" y="166" width="230" height="68" rx="10" fill="#4299e1" fill-opacity="0.18" stroke="#4299e1" stroke-width="2"/>
+<text x="170.0" y="188.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Kustomize Controller</text>
+<text x="170.0" y="206.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">applies Kubernetes</text>
+<text x="170.0" y="220.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">manifests</text>
+<rect x="615" y="166" width="230" height="68" rx="10" fill="#718096" fill-opacity="0.18" stroke="#718096" stroke-width="2"/>
+<text x="730.0" y="188.0" font-size="13" fill="#718096" text-anchor="middle" font-weight="bold">Helm Controller</text>
+<text x="730.0" y="206.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">manages Helm</text>
+<text x="730.0" y="220.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">releases</text>
+<rect x="115" y="326" width="230" height="68" rx="10" fill="#9f7aea" fill-opacity="0.18" stroke="#9f7aea" stroke-width="2"/>
+<text x="230.0" y="348.0" font-size="13" fill="#9f7aea" text-anchor="middle" font-weight="bold">Image Automation</text>
+<text x="230.0" y="366.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">updates image tags</text>
+<text x="230.0" y="380.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">in Git</text>
+<rect x="555" y="326" width="230" height="68" rx="10" fill="#38b2ac" fill-opacity="0.18" stroke="#38b2ac" stroke-width="2"/>
+<text x="670.0" y="348.0" font-size="13" fill="#38b2ac" text-anchor="middle" font-weight="bold">Notification Controller</text>
+<text x="670.0" y="366.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">Slack, GitHub status,</text>
+<text x="670.0" y="380.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">webhooks</text>
+</svg>

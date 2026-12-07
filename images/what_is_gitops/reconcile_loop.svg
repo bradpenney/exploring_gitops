@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Inside the Kubernetes cluster, Flux polls the registry and detects the new version, v1.2.3: the cluster pulls, nothing pushes in. Then, every interval, it runs the reconcile loop: compare the desired state the artifact declares with the actual state running, find any drift, and correct it by applying the difference.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="390" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">Then Flux, inside the cluster, pulls and reconciles, forever</text>
+<circle cx="130" cy="220" r="80" fill="url(#glow)"/>
+<ellipse cx="140.5" cy="265.0" rx="96.5" ry="5.4" fill="#000" fill-opacity="0.4"/>
+<polygon points="50.0,180.0 210.0,180.0 231.0,166.5 71.0,166.5" fill="#aa8850"/>
+<rect x="50.0" y="180.0" width="160.0" height="80.0" fill="#865606"/>
+<rect x="50.0" y="180.0" width="160.0" height="80.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="210.0,260.0 210.0,180.0 231.0,166.5 231.0,246.5" fill="#492f03"/>
+<text x="140.0" y="202.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Registry</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="140.0" y="224.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal">v1.2.2</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="140.0" y="239.0" font-size="10" fill="#fbbf24" text-anchor="middle" font-weight="bold">v1.2.3</text>
+<rect x="290" y="80" width="580" height="300" rx="14" fill="#4299e1" fill-opacity="0.05" stroke="#4299e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="310.0" y="104.0" font-size="13" fill="#4299e1" text-anchor="start" font-weight="bold">Kubernetes cluster</text>
+<line x1="356.0" y1="200.0" x2="218.0" y2="200.0" stroke="#48bb78" stroke-width="3" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="290.0" y="188.0" font-size="11" fill="#48bb78" text-anchor="middle" font-weight="bold">Flux polls,</text>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="290.0" y="222.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">detects v1.2.3</text>
+<ellipse cx="400" cy="246.0" rx="36.0" ry="8.8" fill="#000" fill-opacity="0.35"/>
+<circle cx="400" cy="200" r="40" fill="#276642" stroke="#48bb78" stroke-width="2.5"/>
+<circle cx="400" cy="200" r="40" fill="url(#gloss)" fill-opacity="0.8"/>
+<text x="400.0" y="205.0" font-size="14" fill="#1a202c" text-anchor="middle" font-weight="bold">Flux</text>
+<ellipse cx="665" cy="235" rx="120" ry="90" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="8 6"/>
+<rect x="593" y="121" width="144" height="48" rx="10" fill="#1f2430"/>
+<rect x="593" y="121" width="144" height="48" rx="10" fill="#9f7aea" fill-opacity="0.2" stroke="#9f7aea" stroke-width="2"/>
+<text x="665.0" y="142.0" font-size="12" fill="#9f7aea" text-anchor="middle" font-weight="bold">Desired</text>
+<text x="665.0" y="159.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">what the artifact declares</text>
+<rect x="713" y="211" width="144" height="48" rx="10" fill="#1f2430"/>
+<rect x="713" y="211" width="144" height="48" rx="10" fill="#d69e2e" fill-opacity="0.2" stroke="#d69e2e" stroke-width="2"/>
+<text x="785.0" y="232.0" font-size="12" fill="#d69e2e" text-anchor="middle" font-weight="bold">Compare</text>
+<text x="785.0" y="249.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">any drift?</text>
+<rect x="593" y="301" width="144" height="48" rx="10" fill="#1f2430"/>
+<rect x="593" y="301" width="144" height="48" rx="10" fill="#48bb78" fill-opacity="0.2" stroke="#48bb78" stroke-width="2"/>
+<text x="665.0" y="322.0" font-size="12" fill="#48bb78" text-anchor="middle" font-weight="bold">Correct</text>
+<text x="665.0" y="339.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">apply the difference</text>
+<rect x="473" y="211" width="144" height="48" rx="10" fill="#1f2430"/>
+<rect x="473" y="211" width="144" height="48" rx="10" fill="#38b2ac" fill-opacity="0.2" stroke="#38b2ac" stroke-width="2"/>
+<text x="545.0" y="232.0" font-size="12" fill="#38b2ac" text-anchor="middle" font-weight="bold">Actual</text>
+<text x="545.0" y="249.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">what is running</text>
+<line x1="442.0" y1="205.0" x2="468.0" y2="220.0" stroke="#48bb78" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="665.0" y="240.0" font-size="11" fill="#fbbf24" text-anchor="middle" font-weight="bold">every interval</text>
+<text x="400.0" y="268.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">the cluster pulls;</text>
+<text x="400.0" y="284.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">nothing pushes in</text>
+</svg>

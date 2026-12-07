@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>The second half of the pipeline. Inside the Kubernetes cluster, the OCIRepository, a Flux source, polls the enterprise registry on an interval and fetches the config artifact: the pinned tag in production, the newest semver match in lower environments. The Kustomization, a Flux reconciler, applies the manifests to the workloads. Every arrow starts inside the cluster: nothing outside holds credentials to it.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="310" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">The second half: the cluster pulls the config artifact and applies it</text>
+<circle cx="120" cy="190" r="80" fill="url(#glow)"/>
+<ellipse cx="130.5" cy="235.0" rx="96.5" ry="5.4" fill="#000" fill-opacity="0.4"/>
+<polygon points="40.0,150.0 200.0,150.0 221.0,136.5 61.0,136.5" fill="#aa8850"/>
+<rect x="40.0" y="150.0" width="160.0" height="80.0" fill="#865606"/>
+<rect x="40.0" y="150.0" width="160.0" height="80.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="200.0,230.0 200.0,150.0 221.0,136.5 221.0,216.5" fill="#492f03"/>
+<text x="130.0" y="172.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Enterprise registry</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="130.0" y="194.0" font-size="10" fill="#fbbf24" text-anchor="middle" font-weight="bold">my-app-config:v1.2.3</text>
+<rect x="272" y="85" width="598" height="215" rx="14" fill="#4299e1" fill-opacity="0.05" stroke="#4299e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="280.0" y="108.0" font-size="13" fill="#4299e1" text-anchor="start" font-weight="bold">Kubernetes cluster</text>
+<rect x="290" y="150" width="170" height="56" rx="10" fill="#38b2ac" fill-opacity="0.15" stroke="#38b2ac" stroke-width="2"/>
+<text x="375.0" y="173.0" font-size="13" fill="#38b2ac" text-anchor="middle" font-weight="bold">OCIRepository</text>
+<text x="375.0" y="192.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">Flux source</text>
+<line x1="286.0" y1="178.0" x2="214.0" y2="178.0" stroke="#38b2ac" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="250.0" y="166.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">polls on</text>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="250.0" y="196.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">interval</text>
+<line x1="462.0" y1="178.0" x2="506.0" y2="178.0" stroke="#4299e1" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="510" y="150" width="160" height="56" rx="10" fill="#4299e1" fill-opacity="0.15" stroke="#4299e1" stroke-width="2"/>
+<text x="590.0" y="173.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Kustomization</text>
+<text x="590.0" y="192.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">Flux reconciler</text>
+<line x1="672.0" y1="178.0" x2="716.0" y2="178.0" stroke="#48bb78" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="720" y="150" width="130" height="56" rx="10" fill="#48bb78" fill-opacity="0.15" stroke="#48bb78" stroke-width="2"/>
+<text x="785.0" y="173.0" font-size="13" fill="#48bb78" text-anchor="middle" font-weight="bold">Workloads</text>
+<text x="785.0" y="192.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">applied</text>
+<text x="375.0" y="240.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">prod: the pinned tag</text>
+<text x="375.0" y="255.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">lower envs: newest semver match</text>
+<text x="590.0" y="240.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">applies the manifests</text>
+<text x="450.0" y="318.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Every arrow starts inside the cluster: nothing outside holds credentials to it.</text>
+</svg>
