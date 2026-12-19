@@ -56,14 +56,14 @@ def release_pipeline():
     box(parts, 266, 150, 190, "GitHub Release", "tag v1.2.3", PURPLE, mono=True)
     parts.append(arrow(458, 178, 618, 178, AMBER, wdt=3))
     parts.append(label(538, 166, "triggers CI:", AMBER_LIGHT, 11, weight="bold"))
-    parts.append(label(538, 198, "builds and pushes", MUTED, 10, italic=True))
+    parts.append(label(538, 198, "builds and pushes", TEXT, 10, italic=True))
     registry(parts, 640, 230, "Registry", ("v1.2.1", "v1.2.2", "v1.2.3"))
-    parts.append(text(720, 262, "immutable versions", 11, MUTED, italic=True))
-    parts.append(text(w / 2, 300, "Every release is a new, permanent version; nothing is ever overwritten.", 12, TEXT))
+    parts.append(text(720, 262, "each tag pushed once", 11, TEXT, italic=True))
+    parts.append(text(w / 2, 300, "Every release is a new version: a released tag is never pushed again.", 12, TEXT))
     return svg(w, h, "\n".join(parts),
                "A merged pull request to main becomes a GitHub Release tagged v1.2.3, which triggers CI to build the "
-               "artifact and push it to a registry of immutable versions, beside v1.2.1 and v1.2.2. Every release is a "
-               "new, permanent version; nothing is ever overwritten.")
+               "artifact and push it to the registry, beside v1.2.1 and v1.2.2, each tag pushed once. Every release is a "
+               "new version: a released tag is never pushed again.")
 
 
 def reconcile_loop():
@@ -111,7 +111,7 @@ def flux_controllers():
     ctrls = ((cx, 110, "Source Controller", "watches OCI registries, Git repos,", "Helm registries", AMBER),
              (170, 200, "Kustomize Controller", "applies Kubernetes", "manifests", BLUE),
              (730, 200, "Helm Controller", "manages Helm", "releases", GREY),
-             (230, 360, "Image Automation", "updates image tags", "in Git", PURPLE),
+             (230, 360, "Image Reflector + Automation", "find new image tags,", "update them in Git", PURPLE),
              (670, 360, "Notification Controller", "Slack, GitHub status,", "webhooks", TEAL))
     for x, y, t, a, b, col in ctrls:
         x, y = (x, y + 34) if y < cy - 80 else (x, y - 34) if y > cy + 80 else (x + 115 if x < cx else x - 115, y)
@@ -123,12 +123,13 @@ def flux_controllers():
     for x, y, t, a, b, col in ctrls:
         parts.append(card(x - 115, y - 34, 230, 68, col, 0.18))
         parts.append(text(x, y - 12, t, 13, col, weight="bold"))
-        parts.append(text(x, y + 6, a, 10, MUTED, italic=True))
-        parts.append(text(x, y + 20, b, 10, MUTED, italic=True))
+        parts.append(text(x, y + 6, a, 10, TEXT, italic=True))
+        parts.append(text(x, y + 20, b, 10, TEXT, italic=True))
     return svg(w, h, "\n".join(parts),
-               "Flux runs in your cluster as five controllers. The Source Controller watches OCI registries, Git "
+               "Flux runs in your cluster as a set of controllers. The Source Controller watches OCI registries, Git "
                "repositories and Helm registries. The Kustomize Controller applies Kubernetes manifests. The Helm "
-               "Controller manages Helm releases. The Image Automation Controller updates image tags in Git. The "
+               "Controller manages Helm releases. The optional Image Reflector and Image Automation Controllers find "
+               "new image tags in a registry and update them in Git. The "
                "Notification Controller reports to Slack, GitHub status and webhooks.")
 
 
@@ -140,31 +141,33 @@ def edge_pipeline():
     parts.append(text(740, 92, "Where the cluster pulls", 13, BLUE, weight="bold"))
     parts.append(card(40, 110, 240, 86, PURPLE, 0.15))
     parts.append(text(160, 134, "Config repo", 13, PURPLE, weight="bold"))
-    parts.append(code(160, 154, "platform/traefik, cert-manager,", TEXT, 10))
-    parts.append(code(160, 168, "external-dns", TEXT, 10))
-    parts.append(text(160, 186, "pull requests, reviews, history", 10, MUTED, italic=True))
+    parts.append(code(160, 154, "platform/controllers (traefik,", TEXT, 10))
+    parts.append(code(160, 168, "cert-manager, external-dns), issuers", TEXT, 10))
+    parts.append(text(160, 186, "pull requests, reviews, history", 10, TEXT, italic=True))
     parts.append(arrow(160, 198, 160, 238, PURPLE, wdt=2.5))
-    box(parts, 40, 242, 240, "CI pipeline", "flux push artifact", PURPLE, mono=True)
+    box(parts, 40, 242, 240, "CI, on a release tag", "flux push + cosign sign", PURPLE, mono=True)
     parts.append(curve("M282,270 C350,270 340,300 372,300", AMBER, wdt=3))
     registry(parts, 375, 370, "OCI registry", ("platform-config:v1.4.1", "platform-config:v1.4.2"))
-    parts.append(text(455, 400, "immutable, versioned", 11, MUTED, italic=True))
+    parts.append(text(455, 400, "versioned; each tag pushed once", 11, TEXT, italic=True))
     parts.append(curve("M540,300 C580,300 580,150 616,150", AMBER, wdt=3))
-    steps = ((150, "OCIRepository", "pinned to v1.4.2", TEAL), (250, "Flux Kustomization", "prune: true, health checks", BLUE))
+    steps = ((150, "OCIRepository", "v1.4.2, signature checked", TEAL), (250, "Two Kustomizations", "controllers, then issuers", BLUE))
     for y, t, s, col in steps:
         box(parts, 620, y - 28, 240, t, s, col, mono=True)
     parts.append(arrow(740, 180, 740, 218, BLUE, wdt=2.5))
     parts.append(arrow(740, 280, 740, 318, GREEN, wdt=2.5))
     parts.append(card(620, 322, 240, 66, GREEN, 0.18))
     parts.append(text(740, 346, "The running edge stack", 13, GREEN, weight="bold"))
-    parts.append(text(740, 364, "exactly what the artifact", 10, MUTED, italic=True))
-    parts.append(text(740, 378, "declares, nothing more", 10, MUTED, italic=True))
+    parts.append(text(740, 364, "exactly what the artifact", 10, TEXT, italic=True))
+    parts.append(text(740, 378, "declares, nothing more", 10, TEXT, italic=True))
     parts.append(f'<line x1="595" y1="90" x2="595" y2="420" stroke="{GREY}" stroke-dasharray="4 6"/>')
     parts.append(text(w / 2, 445, "No one runs kubectl apply: the only way in is a reviewed change and a new version.", 12, TEXT))
     return svg(w, h, "\n".join(parts),
-               "The edge stack's path. Where people work: the config repo holds platform/traefik, cert-manager and "
-               "external-dns, with pull requests, reviews and history; a CI pipeline runs flux push artifact into an "
-               "OCI registry, where platform-config:v1.4.2 is immutable and versioned. Where the cluster pulls: an "
-               "OCIRepository pinned to v1.4.2 feeds a Flux Kustomization with prune: true and health checks, which "
+               "The edge stack's path. Where people work: the config repo holds platform/controllers (Traefik, cert-manager "
+               "and external-dns) and issuers, with pull requests, reviews and history; on a release tag, CI runs flux push "
+               "artifact and cosign sign into an "
+               "OCI registry, where platform-config:v1.4.2 is a versioned tag pushed once. Where the cluster pulls: an "
+               "OCIRepository pinned to v1.4.2, with its signature checked, feeds two Flux Kustomizations, the controllers "
+               "first and then the issuers, with prune and health checks, which "
                "produces the running edge stack, exactly what the artifact declares. No one runs kubectl apply: the "
                "only way in is a reviewed change and a new version.")
 

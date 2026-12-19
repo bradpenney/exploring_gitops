@@ -1,46 +1,48 @@
 ---
 date: "2026-06-08 22:07"
 title: "Day One: Understanding GitOps - Overview"
-description: "GitOps explained for developers and new team members. Learn what changed, why it changed, and how to work confidently with a FluxCD-enabled cluster."
+description: "GitOps for developers on a team that deploys with Flux: what changes after a merge, how a release reaches the cluster, and how to check that it did."
 ---
 
 # Day One: Understanding GitOps
 
-Your platform team set up [Flux](https://fluxcd.io/flux/) and now deployments work differently. You merge your changes to `main`, CI builds a semantically versioned OCI artifact and pushes it to your company's artifact registry, and a controller inside the cluster detects the new version and reconciles. You never run [`kubectl apply`](https://k8s.bradpenney.io/day_one/kubectl/first_deploy/) directly anymore.
+On a team that deploys with [Flux](https://fluxcd.io/flux/), changes reach the cluster differently. A merged and released change becomes a versioned OCI artifact in a container registry, and a controller inside the cluster finds the new version and applies it. Nobody runs [`kubectl apply`](https://k8s.bradpenney.io/day_one/kubectl/first_deploy/) by hand.
 
-Day One explains the paradigm and gives you the vocabulary to work confidently in a GitOps-managed environment. You're not the person who installed Flux — you're the developer inheriting it.
+Day One explains that model and its vocabulary for developers who work with Flux but didn't install it; installing and running Flux is the subject of [Essentials](../essentials/overview.md).
 
 ---
 
 ## Why You're Here
 
-=== ":material-git: I Just Merged a PR — Did It Deploy?"
+Three questions bring most developers to Day One, and each has an article that answers it.
 
-    You merged your changes. CI passed and pushed a new OCI artifact to the registry. But you're not sure if Flux picked it up.
+=== ":material-git: I Just Merged a PR. Did It Deploy?"
 
-    - Flux polls your artifact registry on an interval (usually 1-5 minutes)
-    - After detecting a new semver version, it fetches the artifact and reconciles the cluster
-    - Check status with [`kubectl get ocirepository`](https://k8s.bradpenney.io/day_one/kubectl/commands/), `kubectl get kustomization`, or `kubectl get helmrelease`
+    CI passed and pushed a new artifact to the registry, and the question is whether Flux has picked it up.
+
+    - Flux polls the registry on an interval set per resource, often a few minutes
+    - In development, it fetches the newest matching version and applies it; production waits until an SRE promotes the version
+    - [`kubectl get ocirepository`](https://k8s.bradpenney.io/day_one/kubectl/commands/) and `kubectl get kustomization` show where it got to
 
     **[Reading Flux Status](reading_flux_status.md) covers this.**
 
 === ":material-file-tree: I'm Seeing Resources I Don't Recognize"
 
-    `kubectl get` is showing resource types — `OCIRepository`, `Kustomization`, `HelmRelease` — that don't exist in a standard cluster.
+    `kubectl get` lists resource types, such as `OCIRepository` and `Kustomization`, that a plain cluster doesn't have.
 
-    - These are Flux's own custom resources, each managing part of the delivery pipeline
+    - They're Flux's custom resources, each handling one part of delivery
     - A *source* fetches content from a registry; a *reconciler* applies it to the cluster
-    - Knowing what each one represents is the first step to working in a Flux-managed cluster
+    - A few of their fields (a pinned tag, a signature check, `prune`) decide what reaches production
 
     **[Flux Resources Explained](flux_resources.md) covers this.**
 
 === ":material-help: My Team Said 'Just Commit Your Change'"
 
-    You need to ship a feature, fix a bug, or adjust a config value.
+    A feature, a bug fix or a configuration change has to ship.
 
-    - Your commit triggers CI, which builds a *semantically versioned* OCI artifact (e.g. `v2.3.1`) — never an untagged "latest"
-    - Flux deploys the specific versions it's told to; production is pinned to tested versions and doesn't chase the newest build
-    - You don't touch `kubectl` or [Helm](https://k8s.bradpenney.io/day_one/helm/commands/) directly — but "merged" isn't "live in prod" until that version is promoted
+    - A release, not the commit itself, triggers CI, which builds an artifact with a semantic version (such as `v2.3.1`), never an unversioned "latest"
+    - Flux deploys the versions it's told to; production is pinned to a tested version and doesn't follow each new build
+    - "Merged" isn't "live in production" until an SRE promotes that version
 
     **[Your Flux Workflow](your_flux_workflow.md) covers this.**
 
@@ -48,30 +50,32 @@ Day One explains the paradigm and gives you the vocabulary to work confidently i
 
 ## The Articles
 
+The four articles are meant to be read in order, starting with the model itself.
+
 <div class="grid cards two-col" markdown>
 
 -   :material-lightbulb: **[What Is GitOps?](what_is_gitops.md)**
 
     ---
 
-    The paradigm behind GitOps — why it exists, what problem it solves, and how FluxCD fits in. Start here.
+    The problems GitOps solves, its four principles, and where Flux fits. Start here.
 
 -   :material-source-branch: **[Your Flux Workflow](your_flux_workflow.md)**
 
     ---
 
-    The full pipeline from code commit to running deployment — and why enterprise GitOps uses OCI artifacts, not direct Git polling.
+    The full path from a pull request to a running Pod, who promotes and rolls back, and why the cluster pulls artifacts rather than watching Git.
 
 -   :material-magnify: **[Reading Flux Status](reading_flux_status.md)**
 
     ---
 
-    The `kubectl` commands that tell you whether Flux reconciled successfully — and how to read the errors when it didn't.
+    The commands that show whether Flux applied a new version, and how to read the errors when it didn't.
 
 -   :material-file-tree: **[Flux Resources Explained](flux_resources.md)**
 
     ---
 
-    `OCIRepository`, `Kustomization`, `HelmRelease` — what each Flux custom resource is and what its output tells you.
+    What an `OCIRepository` and a `Kustomization` contain, including the fields that protect production.
 
 </div>
