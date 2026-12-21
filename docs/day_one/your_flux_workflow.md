@@ -23,11 +23,11 @@ description: "From pull request to running Pod: two repositories, a released OCI
 
         [Start the deep dive →](what_is_gitops.md)
 
-    -   :material-chip: __How Modern Software Really Runs on a CPU__ — step 16 of 17
+    -   :material-chip: __How Modern Software Really Runs on a CPU__ — step 16 of 16
 
         ---
 
-        ← [Diagnosing Pod Failure States](https://k8s.bradpenney.io/essentials/pod_failure_states/) · **you are here** · *Diagnosing CPU Throttling and OOMKills in Production (coming soon)* →
+        ← [Diagnosing Pod Failure States](https://k8s.bradpenney.io/essentials/pod_failure_states/) · **you are here** · *(last step)* →
 
         [Start the pathway →](https://bradpenney.io/pathways/cpu-to-cluster)
 

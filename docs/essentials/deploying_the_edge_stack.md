@@ -15,11 +15,11 @@ description: "Deliver Traefik, cert-manager and external-dns as a signed, versio
 
     <div class="grid cards" markdown>
 
-    -   :material-server-network: __Put Your Kubernetes App on the Internet__ — step 12 of 13
+    -   :material-server-network: __Put Your Kubernetes App on the Internet__ — step 13 of 13
 
         ---
 
-        ← [Pointing Your Domain at the Cluster with external-dns](https://k8s.bradpenney.io/efficiency/networking/external_dns/) · **you are here** · *Hardening the Public Edge (coming soon)* →
+        ← [Pointing Your Domain at the Cluster with external-dns](https://k8s.bradpenney.io/efficiency/networking/external_dns/) · **you are here** · *(last step)* →
 
         [Start the pathway →](https://bradpenney.io/pathways/cluster-to-internet)
 

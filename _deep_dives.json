@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "understanding-gitops",
+    "title": "Understanding GitOps",
+    "icon": ":material-sync:",
+    "steps": [
+      {
+        "title": "What Is GitOps?",
+        "path": "day_one/what_is_gitops.md"
+      },
+      {
+        "title": "Your Flux Workflow",
+        "path": "day_one/your_flux_workflow.md"
+      },
+      {
+        "title": "Reading Flux Status",
+        "path": "day_one/reading_flux_status.md"
+      },
+      {
+        "title": "Flux Resources Explained",
+        "path": "day_one/flux_resources.md"
+      }
+    ]
+  }
+]
