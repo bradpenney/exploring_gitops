@@ -48,11 +48,7 @@ Flux is a [graduated CNCF project](https://www.cncf.io/projects/flux/), the same
 
 ## Part of the BradPenney.io Network
 
-This site is part of a family of progressive technical learning resources:
-
-- [Exploring Kubernetes](https://k8s.bradpenney.io) — the cluster Flux reconciles
-- [Exploring Containers](https://containers.bradpenney.io) — the images a GitOps pipeline ships
-- [Exploring Linux](https://linux.bradpenney.io) — the systems CI runs on to build and package artifacts
+--8<-- "snippets/network.md"
 
 ## Subscribe by RSS
 

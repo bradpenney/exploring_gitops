@@ -1,0 +1,8 @@
+# This site's place in the bradpenney.io network. exploring-toolkit network build
+# turns it, with the toolkit's site registry, into snippets/network.md.
+id = "gitops"
+
+[reasons]  # why this site links each sibling on its track; others use the registry blurb
+kubernetes = "the cluster Flux reconciles"
+containers = "the images a GitOps pipeline ships"
+linux = "the systems CI runs on to build and package artifacts"
