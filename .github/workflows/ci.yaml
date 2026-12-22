@@ -38,8 +38,9 @@ jobs:
           poetry install --with toolkit
       - name: Build (strict — fails on broken links or config)
         run: poetry run mkdocs build --strict
-      # Fail before deploying if the network section is stale, or a link to another site is broken.
+      # Fail before deploying if the network section or brand layer is stale, or a link to another site is broken.
       - run: poetry run exploring-toolkit network check .
+      - run: poetry run exploring-toolkit brand check .
       - run: poetry run exploring-toolkit links check site
       - name: Deploy to GitHub Pages
         run: poetry run mkdocs gh-deploy --force
