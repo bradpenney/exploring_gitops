@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Three Flux resources. The OCIRepository, the source, polls the enterprise registry for new semver tags. When an artifact is available, a Kustomization applies its manifests to the cluster; a HelmRelease does the same when the app ships as a chart.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="360" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">Three Flux resources: one source, two kinds of reconciler</text>
+<circle cx="120" cy="210" r="80" fill="url(#glow)"/>
+<ellipse cx="130.5" cy="255.0" rx="96.5" ry="5.4" fill="#000" fill-opacity="0.4"/>
+<polygon points="40.0,170.0 200.0,170.0 221.0,156.5 61.0,156.5" fill="#aa8850"/>
+<rect x="40.0" y="170.0" width="160.0" height="80.0" fill="#865606"/>
+<rect x="40.0" y="170.0" width="160.0" height="80.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="200.0,250.0 200.0,170.0 221.0,156.5 221.0,236.5" fill="#492f03"/>
+<text x="130.0" y="192.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Enterprise registry</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="130.0" y="214.0" font-size="10" fill="#fbbf24" text-anchor="middle" font-weight="bold">my-app-config:v1.2.3</text>
+<rect x="270" y="172" width="180" height="56" rx="10" fill="#38b2ac" fill-opacity="0.15" stroke="#38b2ac" stroke-width="2"/>
+<text x="360.0" y="195.0" font-size="13" fill="#38b2ac" text-anchor="middle" font-weight="bold">OCIRepository</text>
+<text x="360.0" y="214.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">source</text>
+<line x1="266.0" y1="200.0" x2="214.0" y2="200.0" stroke="#38b2ac" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="240.0" y="184.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">polls for new</text>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="240.0" y="222.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">semver tags</text>
+<path d="M452,190 C500,190 500,130 546,130" fill="none" stroke="#4299e1" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M452,210 C500,210 500,270 546,270" fill="none" stroke="#718096" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="498.0" y="170.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">artifact available</text>
+<rect x="550" y="102" width="170" height="56" rx="10" fill="#4299e1" fill-opacity="0.15" stroke="#4299e1" stroke-width="2"/>
+<text x="635.0" y="125.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Kustomization</text>
+<text x="635.0" y="144.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">applies manifests</text>
+<rect x="550" y="242" width="170" height="56" rx="10" fill="#718096" fill-opacity="0.05" stroke="#718096" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="635.0" y="265.0" font-size="13" fill="#718096" text-anchor="middle" font-weight="bold">HelmRelease</text>
+<text x="635.0" y="284.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">if the app ships as a chart</text>
+<path d="M722,130 C770,130 770,190 806,190" fill="none" stroke="#4299e1" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M722,270 C770,270 770,210 806,210" fill="none" stroke="#718096" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<ellipse cx="842.0" cy="245.0" rx="38.0" ry="5.0" fill="#000" fill-opacity="0.4"/>
+<polygon points="810.0,160.0 860.0,160.0 874.0,151.0 824.0,151.0" fill="#67937a"/>
+<rect x="810.0" y="160.0" width="50.0" height="80.0" fill="#276642"/>
+<rect x="810.0" y="160.0" width="50.0" height="80.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="860.0,240.0 860.0,160.0 874.0,151.0 874.0,231.0" fill="#153824"/>
+<text x="838.0" y="300.0" font-size="11" fill="#48bb78" text-anchor="middle" font-weight="bold">Cluster</text>
+</svg>

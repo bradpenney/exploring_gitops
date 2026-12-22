@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>A developer's workflow in three lanes. App repo: write code, open a PR, merge, and CI builds image v4.7.1. Config repo: bump the image tag from v4.7.0 to v4.7.1, open a PR, merge, and CI pushes OCI artifact v1.2.4 to the prod folder. Those two lanes are your part. Production: an SRE deploys v1.2.4. Both of your steps are reviewed merges; nothing you run touches a cluster.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="410" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">Your part is two pull requests; production is someone else's step</text>
+<rect x="40" y="80" width="820" height="80" rx="12" fill="#4299e1" fill-opacity="0.06" stroke="#4299e1" stroke-opacity="0.5"/>
+<text x="60.0" y="100.0" font-size="12" fill="#4299e1" text-anchor="start" font-weight="bold">App repo</text>
+<rect x="190" y="94" width="210" height="52" rx="10" fill="#4299e1" fill-opacity="0.15" stroke="#4299e1" stroke-width="2"/>
+<text x="295.0" y="116.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Write code</text>
+<line x1="402.0" y1="120.0" x2="426.0" y2="120.0" stroke="#4299e1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="430" y="94" width="210" height="52" rx="10" fill="#4299e1" fill-opacity="0.15" stroke="#4299e1" stroke-width="2"/>
+<text x="535.0" y="116.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">PR</text>
+<text x="535.0" y="134.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">in the app repo</text>
+<line x1="642.0" y1="120.0" x2="666.0" y2="120.0" stroke="#4299e1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="670" y="94" width="210" height="52" rx="10" fill="#4299e1" fill-opacity="0.15" stroke="#4299e1" stroke-width="2"/>
+<text x="775.0" y="116.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Merge</text>
+<text x="775.0" y="134.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">CI builds image v4.7.1</text>
+<rect x="40" y="190" width="820" height="80" rx="12" fill="#9f7aea" fill-opacity="0.06" stroke="#9f7aea" stroke-opacity="0.5"/>
+<text x="60.0" y="210.0" font-size="12" fill="#9f7aea" text-anchor="start" font-weight="bold">Config repo</text>
+<rect x="190" y="204" width="210" height="52" rx="10" fill="#9f7aea" fill-opacity="0.15" stroke="#9f7aea" stroke-width="2"/>
+<text x="295.0" y="226.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Bump the tag</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="295.0" y="244.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal">v4.7.0 → v4.7.1</text>
+<line x1="402.0" y1="230.0" x2="426.0" y2="230.0" stroke="#9f7aea" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="430" y="204" width="210" height="52" rx="10" fill="#9f7aea" fill-opacity="0.15" stroke="#9f7aea" stroke-width="2"/>
+<text x="535.0" y="226.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">PR</text>
+<text x="535.0" y="244.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">in the config repo</text>
+<line x1="642.0" y1="230.0" x2="666.0" y2="230.0" stroke="#9f7aea" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="670" y="204" width="210" height="52" rx="10" fill="#9f7aea" fill-opacity="0.15" stroke="#9f7aea" stroke-width="2"/>
+<text x="775.0" y="226.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Merge</text>
+<text x="775.0" y="244.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">CI pushes v1.2.4 to prod folder</text>
+<path d="M635,146 C660,170 160,170 190,204" fill="none" stroke="#9f7aea" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="40" y="290" width="820" height="80" rx="12" fill="#48bb78" fill-opacity="0.06" stroke="#48bb78" stroke-opacity="0.5"/>
+<text x="60.0" y="310.0" font-size="12" fill="#48bb78" text-anchor="start" font-weight="bold">Production</text>
+<path d="M635,256 C635,290 665,300 665,302" fill="none" stroke="#48bb78" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="560" y="304" width="290" height="52" rx="10" fill="#48bb78" fill-opacity="0.15" stroke="#48bb78" stroke-width="2"/>
+<text x="705.0" y="326.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">SRE deploys v1.2.4</text>
+<text x="705.0" y="344.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">to production</text>
+<rect x="30" y="72" width="840" height="206" rx="14" fill="none" stroke="#f59e0b" stroke-dasharray="6 5"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="520.0" y="76.0" font-size="11" fill="#fbbf24" text-anchor="middle" font-weight="bold">your part</text>
+<text x="450.0" y="404.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Both of your steps are reviewed merges; nothing you run touches a cluster.</text>
+</svg>
